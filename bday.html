@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink: #ff6eb4;
+      --lavender: #c9aaff;
+      --yellow: #ffe066;
+      --mint: #7ef7d0;
+      --peach: #ffb347;
+      --bg: #1a0a2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* ── Stars ── */
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star { position: absolute; border-radius: 50%; background: white; animation: twinkle 2s infinite alternate; }
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(1); }
+      to   { opacity: 0.9;  transform: scale(1.5); }
+    }
+
+    /* ── Party popper canvas ── */
+    #popperCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* ── Page header ── */
+    .page-header {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 48px 20px 16px;
+    }
+    .page-header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(28px, 7vw, 44px);
+      background: linear-gradient(135deg, var(--pink), var(--yellow), var(--lavender));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; background-size: 200%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .page-header p {
+      color: rgba(255,249,252,0.6);
+      font-size: 14px; margin-top: 6px; letter-spacing: 0.05em;
+    }
+
+    /* ── Photo grid ── */
+    .photo-grid {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 0 24px;
+    }
+    .photo-card {
+      display: flex; flex-direction: column; align-items: center;
+      background: linear-gradient(145deg, rgba(45,17,80,0.9), rgba(26,10,46,0.95));
+      border: 1.5px solid rgba(201,170,255,0.25);
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.04) inset;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: cardIn 0.7s cubic-bezier(.36,1.4,.64,1) both;
+    }
+    .photo-card:nth-child(1) { transform: rotate(-3deg); animation-delay: 0.1s; }
+    .photo-card:nth-child(2) { transform: rotate(2.5deg); animation-delay: 0.2s; }
+    .photo-card:nth-child(3) { transform: rotate(2deg); animation-delay: 0.3s; }
+    .photo-card:nth-child(4) { transform: rotate(-2.5deg); animation-delay: 0.4s; }
+    .photo-card:hover { transform: rotate(0deg) scale(1.04) !important; box-shadow: 0 16px 48px rgba(255,110,180,0.25); z-index: 10; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.85); }
+      to   { opacity: 1; }
+    }
+    .photo-card img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover; border-radius: 12px;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .photo-caption {
+      margin-top: 10px;
+      font-family: 'Pacifico', cursive;
+      font-size: 12px;
+      color: var(--yellow);
+      text-align: center;
+      text-shadow: 0 0 10px rgba(255,224,102,0.4);
+      line-height: 1.5;
+    }
+    .photo-caption .emoji { font-size: 16px; display: block; margin-bottom: 2px; }
+
+    /* ── Music Player ── */
+    .music-player {
+      position: fixed;
+      bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 100;
+      background: linear-gradient(135deg, rgba(45,17,80,0.97), rgba(26,10,46,0.97));
+      border: 1.5px solid rgba(201,170,255,0.3);
+      border-radius: 60px;
+      padding: 10px 20px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 8px 40px rgba(201,170,255,0.2);
+      backdrop-filter: blur(12px);
+      min-width: 280px;
+      max-width: 92vw;
+    }
+    .music-disc {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: conic-gradient(var(--pink), var(--lavender), var(--yellow), var(--mint), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer;
+      box-shadow: 0 0 16px rgba(255,110,180,0.4);
+    }
+    .music-disc.spinning { animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .music-disc::after {
+      content: ''; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); display: block;
+    }
+    .music-info { flex: 1; min-width: 0; }
+    .music-title {
+      color: var(--mint); font-size: 12px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .music-sub { color: rgba(255,249,252,0.4); font-size: 10px; margin-top: 1px; }
+    .music-btn {
+      background: var(--pink); border: none; border-radius: 50%;
+      width: 34px; height: 34px; color: white;
+      font-size: 13px; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(255,110,180,0.35);
+      transition: transform 0.15s;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+    audio { display: none; }
+
+    /* ── Navigation ── */
+    .nav-row {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center;
+      gap: 20px; padding: 16px 20px 100px;
+    }
+    .nav-btn {
+      font-family: 'Pacifico', cursive;
+      font-size: 14px; padding: 12px 28px;
+      border: none; border-radius: 50px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-btn.next {
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: white; box-shadow: 0 4px 20px rgba(255,110,180,0.4);
+    }
+    .nav-btn.back {
+      background: rgba(201,170,255,0.15);
+      color: var(--lavender);
+      border: 1.5px solid rgba(201,170,255,0.3);
+    }
+    .nav-btn:hover { transform: scale(1.06); }
+    .nav-btn:active { transform: scale(0.97); }
+
+    /* page indicator */
+    .page-dots {
+      display: flex; gap: 8px; justify-content: center;
+      position: relative; z-index: 2; padding: 4px 0;
+    }
+    .dot-ind {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(201,170,255,0.3);
+    }
+    .dot-ind.active { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="popperCanvas"></canvas>
+
+<div class="page-header">
+  <h1>Happy Birthday ✨</h1>
+  <p>🎀 A little gallery just for you🎀</p>
+</div>
+
+<div class="photo-grid">
+  <div class="photo-card">
+    <img src="sampurna_1.jpeg" alt="Sampurna"/>
+    <div class="photo-caption">
+      <span class="emoji">😊</span>
+      My favorite person
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="sampurna_2.jpeg" alt="Sampurna"/>
+    <div class="photo-caption">
+      <span class="emoji">🪷</span>
+      The smile that makes my day
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="sampurna_3.jpeg" alt="Sampurna"/>
+    <div class="photo-caption">
+      <span class="emoji">🌸</span>
+      Always the most elegant one
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="sampurna_4.jpeg" alt="Sampurna"/>
+    <div class="photo-caption">
+      <span class="emoji">💖</span>
+      My lucky charm
+    </div>
+  </div>
+</div>
+
+<div class="page-dots">
+  <div class="dot-ind active"></div>
+  <div class="dot-ind"></div>
+</div>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-btn back">← Back</a>
+  <a href="bday2.html" class="nav-btn next">Next →</a>
+</div>
+
+<!-- ══ Music Player ══ -->
+<!-- 🎵 TO ADD MUSIC: replace "your-song.mp3" below with your actual song file path -->
+<div class="music-player">
+  <div class="music-disc" id="disc"></div>
+  <div class="music-info">
+    <div class="music-sub">tap ▶ to play</div>
+  </div>
+  <button class="music-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+  <audio id="bgMusic" loop>
+    <!-- 🎵 DEVELOPER: replace src with your song file path, e.g. src="happy_bday.mp3" -->
+    <source src="Khuda_Bhi.mp3.mpeg" type="audio/mpeg"/>
+  </audio>
+</div>
+
+<script>
+/* ── Stars ── */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random()*3+1;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${1.5+Math.random()*2.5}s;`;
+  starsEl.appendChild(s);
+}
+
+/* ── Party Poppers ── */
+const canvas = document.getElementById('popperCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#ff6eb4','#ffe066','#c9aaff','#7ef7d0','#ffb347','#ff9de2','#ffffff'];
+
+function burst(x, y, count = 60) {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.random() * Math.PI * 2);
+    const speed = Math.random() * 9 + 3;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - Math.random()*4,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      size: Math.random()*8+3,
+      rot: Math.random()*360,
+      rotV: (Math.random()-0.5)*8,
+      life: 1,
+      decay: Math.random()*0.012+0.008,
+      type: Math.random() > 0.5 ? 'rect' : 'circle'
+    });
+  }
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI/180);
+    if (p.type === 'rect') ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+    else { ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill(); }
+    ctx.restore();
+    p.x += p.vx; p.y += p.vy; p.vy += 0.25;
+    p.rot += p.rotV; p.life -= p.decay;
+  }
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// Auto-burst on load from corners
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    burst(0, H * 0.6, 80);
+    burst(W, H * 0.6, 80);
+    burst(W/2, H * 0.3, 100);
+    setTimeout(() => {
+      burst(W*0.25, H*0.5, 60);
+      burst(W*0.75, H*0.5, 60);
+    }, 400);
+  }, 200);
+});
+
+/* ── Music ── */
+const audio = document.getElementById('bgMusic');
+const disc  = document.getElementById('disc');
+const btn   = document.getElementById('playBtn');
+const title = document.getElementById('songTitle');
+let playing = false;
+
+// Try to set title from src filename
+const src = audio.querySelector('source')?.src || '';
+const fname = src.split('/').pop().replace(/\.[^.]+$/, '').replace(/[-_]/g,' ');
+if (fname && fname !== 'your-song') title.textContent = '🎵 ' + fname;
+
+function toggleMusic() {
+  if (playing) {
+    audio.pause();
+    btn.textContent = '▶';
+    disc.classList.remove('spinning');
+    playing = false;
+  } else {
+    audio.play().catch(() => {});
+    btn.textContent = '⏸';
+    disc.classList.add('spinning');
+    playing = true;
+  }
+}
+</script>
+</body>
+</html>
